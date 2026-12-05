@@ -9,6 +9,7 @@
 #include "types.h"
 
 #include "BoardConfig.h"
+#include "accuratecommand.h"
 #include "GamepadConfig.h"
 #include "hostlighting.h"
 #include "lightingreport.h"
@@ -501,6 +502,10 @@ void ConfigUtils::initUnsetPropertiesWithDefaults(Config& config)
     INIT_UNSET_PROPERTY(config.gamepadOptions, profileNumber, 1);
     INIT_UNSET_PROPERTY(config.gamepadOptions, ps4ControllerType, DEFAULT_PS4CONTROLLER_TYPE);
     INIT_UNSET_PROPERTY(config.gamepadOptions, debounceDelay, DEFAULT_DEBOUNCE_DELAY);
+    INIT_UNSET_PROPERTY(config.gamepadOptions, accurateCommandEnabled, DEFAULT_ACCURATE_COMMAND_ENABLED);
+    INIT_UNSET_PROPERTY(config.gamepadOptions, accurateCommandScope, DEFAULT_ACCURATE_COMMAND_SCOPE);
+    INIT_UNSET_PROPERTY(config.gamepadOptions, accurateCommandThresholdMs, DEFAULT_ACCURATE_COMMAND_THRESHOLD_MS);
+    INIT_UNSET_PROPERTY(config.gamepadOptions, accurateCommandHoldFrames, DEFAULT_ACCURATE_COMMAND_HOLD_FRAMES);
     INIT_UNSET_PROPERTY(config.gamepadOptions, inputModeB1, DEFAULT_INPUT_MODE_B1);
     INIT_UNSET_PROPERTY(config.gamepadOptions, inputModeB2, DEFAULT_INPUT_MODE_B2);
     INIT_UNSET_PROPERTY(config.gamepadOptions, inputModeB3, DEFAULT_INPUT_MODE_B3);

@@ -543,6 +543,8 @@ enum GamepadHotkey
     HOTKEY_ABSOLUTE_ANALOG_7     = 98;
     HOTKEY_ABSOLUTE_ANALOG_8     = 99;
     HOTKEY_ABSOLUTE_ANALOG_9     = 100;
+    HOTKEY_ACCURATE_COMMAND_TOGGLE = 120;
+    HOTKEY_ACCURATE_COMMAND_SCOPE  = 121;
 }
 
 // This has to be kept in sync with LEDFormat in NeoPico.h

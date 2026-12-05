@@ -244,6 +244,8 @@ export default {
 	'hotkey-settings-warning':
 		'Function button is not mapped. The Fn slider will be disabled.',
 	'hotkey-actions': {
+		'accurate-command-toggle': 'Toggle Accurate Command',
+		'accurate-command-scope': 'Cycle Accurate Command Scope',
 		'no-action': 'No Action',
 		'dpad-digital': 'Dpad Digital',
 		'dpad-left-analog': 'Dpad Left Analog',

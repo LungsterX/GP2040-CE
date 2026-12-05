@@ -825,6 +825,8 @@ const HOTKEY_ACTIONS = [
 	{ labelKey: 'hotkey-actions.absolute-analog-7', value: 98 },
 	{ labelKey: 'hotkey-actions.absolute-analog-8', value: 99 },
 	{ labelKey: 'hotkey-actions.absolute-analog-9', value: 100 },
+	{ labelKey: 'hotkey-actions.accurate-command-toggle', value: 120 },
+	{ labelKey: 'hotkey-actions.accurate-command-scope', value: 121 },
 ];
 
 const FORCED_SETUP_MODES = [
@@ -1029,6 +1031,10 @@ const schema = yup.object().shape({
 		.oneOf(AUTHENTICATION_TYPES.map((o) => o.value))
 		.label('X-Input Authentication Type'),
 	debounceDelay: yup.number().required().label('Debounce Delay'),
+	accurateCommandEnabled: yup.number().required().oneOf([0, 1]),
+	accurateCommandScope: yup.number().required().oneOf([0, 1, 2]),
+	accurateCommandThresholdMs: yup.number().required().integer().min(1).max(16),
+	accurateCommandHoldFrames: yup.number().required().integer().min(1).max(10),
 	miniMenuGamepadInput: yup.number().required().label('Mini Menu'),
 	keyboardInterfaceEnabled: yup.number().required().label('Keyboard Interface'),
 	keyboardInterfaceXInputMode: yup
@@ -1105,6 +1111,10 @@ const FormContext = ({ setButtonLabels, setKeyMappings }) => {
 
 	useEffect(() => {
 		if (!!values.dpadMode) values.dpadMode = parseInt(values.dpadMode);
+		values.accurateCommandEnabled = parseInt(values.accurateCommandEnabled);
+		values.accurateCommandScope = parseInt(values.accurateCommandScope);
+		values.accurateCommandThresholdMs = parseInt(values.accurateCommandThresholdMs);
+		values.accurateCommandHoldFrames = parseInt(values.accurateCommandHoldFrames);
 		if (!!values.inputMode) values.inputMode = parseInt(values.inputMode);
 		if (!!values.socdMode) values.socdMode = parseInt(values.socdMode);
 		if (values.advancedSOCDEnabled !== undefined)
@@ -3159,6 +3169,65 @@ export default function SettingsPage() {
 																	</option>
 																))}
 															</Form.Select>
+														</Col>
+													</Form.Group>
+													<Form.Group className="row mb-3">
+														<Form.Label>Accurate Command</Form.Label>
+														<Col sm={3}>
+															<Form.Select
+																name="accurateCommandEnabled"
+																className="form-select-sm"
+																value={values.accurateCommandEnabled}
+																onChange={handleChange}
+															>
+																<option value={0}>Off</option>
+																<option value={1}>On</option>
+															</Form.Select>
+														</Col>
+													</Form.Group>
+													<Form.Group className="row mb-3">
+														<Form.Label>Accurate Command applies to</Form.Label>
+														<Col sm={3}>
+															<Form.Select
+																name="accurateCommandScope"
+																className="form-select-sm"
+																value={values.accurateCommandScope}
+																onChange={handleChange}
+															>
+																<option value={0}>Directions</option>
+																<option value={1}>Buttons</option>
+																<option value={2}>Both</option>
+															</Form.Select>
+														</Col>
+													</Form.Group>
+													<Form.Group className="row mb-3">
+														<Form.Label>Minimum press in milliseconds (1-16)</Form.Label>
+														<Col sm={3}>
+															<Form.Control
+																type="number"
+																name="accurateCommandThresholdMs"
+																className="form-control-sm"
+																value={values.accurateCommandThresholdMs}
+																isInvalid={Boolean(errors.accurateCommandThresholdMs)}
+																onChange={handleChange}
+																min={1}
+																max={16}
+															/>
+														</Col>
+													</Form.Group>
+													<Form.Group className="row mb-3">
+														<Form.Label>Hold length in frames at 60 fps (1-10)</Form.Label>
+														<Col sm={3}>
+															<Form.Control
+																type="number"
+																name="accurateCommandHoldFrames"
+																className="form-control-sm"
+																value={values.accurateCommandHoldFrames}
+																isInvalid={Boolean(errors.accurateCommandHoldFrames)}
+																onChange={handleChange}
+																min={1}
+																max={10}
+															/>
 														</Col>
 													</Form.Group>
 													<Form.Group className="row mb-3">

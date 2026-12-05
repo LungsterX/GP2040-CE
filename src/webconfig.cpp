@@ -856,6 +856,10 @@ std::string setGamepadOptions()
     readDoc(gamepadOptions.fourWayMode, doc, "fourWayMode");
     readDoc(gamepadOptions.profileNumber, doc, "profileNumber");
     readDoc(gamepadOptions.debounceDelay, doc, "debounceDelay");
+    readDoc(gamepadOptions.accurateCommandEnabled, doc, "accurateCommandEnabled");
+    readDoc(gamepadOptions.accurateCommandScope, doc, "accurateCommandScope");
+    readDoc(gamepadOptions.accurateCommandThresholdMs, doc, "accurateCommandThresholdMs");
+    readDoc(gamepadOptions.accurateCommandHoldFrames, doc, "accurateCommandHoldFrames");
     readDoc(gamepadOptions.inputModeB1, doc, "inputModeB1");
     readDoc(gamepadOptions.inputModeB2, doc, "inputModeB2");
     readDoc(gamepadOptions.inputModeB3, doc, "inputModeB3");
@@ -967,6 +971,10 @@ std::string getGamepadOptions()
     writeDoc(doc, "fourWayMode", gamepadOptions.fourWayMode ? 1 : 0);
     writeDoc(doc, "profileNumber", gamepadOptions.profileNumber);
     writeDoc(doc, "debounceDelay", gamepadOptions.debounceDelay);
+    writeDoc(doc, "accurateCommandEnabled", gamepadOptions.accurateCommandEnabled ? 1 : 0);
+    writeDoc(doc, "accurateCommandScope", gamepadOptions.accurateCommandScope);
+    writeDoc(doc, "accurateCommandThresholdMs", gamepadOptions.accurateCommandThresholdMs);
+    writeDoc(doc, "accurateCommandHoldFrames", gamepadOptions.accurateCommandHoldFrames);
     writeDoc(doc, "inputModeB1", gamepadOptions.inputModeB1);
     writeDoc(doc, "inputModeB2", gamepadOptions.inputModeB2);
     writeDoc(doc, "inputModeB3", gamepadOptions.inputModeB3);

@@ -96,6 +96,10 @@ message GamepadOptions
     optional bool advancedSOCDEnabled = 67;
     optional bool keyboardInterfaceEnabled = 68;
     optional KeyboardInterfaceXInputMode keyboardInterfaceXInputMode = 69;
+    optional bool accurateCommandEnabled = 100;
+    optional uint32 accurateCommandScope = 101;
+    optional uint32 accurateCommandThresholdMs = 102;
+    optional uint32 accurateCommandHoldFrames = 103;
 }
 
 message KeyboardMapping

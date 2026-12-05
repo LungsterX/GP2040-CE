@@ -5,6 +5,7 @@
 
 // GP2040 Libraries
 #include "gamepad.h"
+#include "accuratecommand.h"
 #include "enums.pb.h"
 #include "storagemanager.h"
 #include "types.h"
@@ -322,6 +323,12 @@ void __not_in_flash_func(Gamepad::process)()
 
 	// clean up after yourself. nobody likes bad inputs.
 	state.dpad = runConfiguredSOCDCleaner(state.dpad);
+
+	// After SOCD so only legal states are held, before analog conversion
+	static AccurateCommand accurateCommand;
+	accurateCommand.apply(state.dpad, state.buttons, options.accurateCommandEnabled,
+	                      options.accurateCommandScope, options.accurateCommandThresholdMs,
+	                      options.accurateCommandHoldFrames, getMicro());
 
 	// since analog modes only care about the dpad mode inputs, set the dpad state to digital only dpad values
 	switch (activeDpadMode)
@@ -929,6 +936,18 @@ void Gamepad::processHotkeyAction(GamepadHotkey action) {
 			break;
 		case HOTKEY_ABSOLUTE_ANALOG_9:
 			applyAbsoluteAnalogValue(state, 8);
+			break;
+		case HOTKEY_ACCURATE_COMMAND_TOGGLE:
+			if (action != lastAction) {
+				options.accurateCommandEnabled = !options.accurateCommandEnabled;
+				reqSave = true;
+			}
+			break;
+		case HOTKEY_ACCURATE_COMMAND_SCOPE:
+			if (action != lastAction) {
+				options.accurateCommandScope = (options.accurateCommandScope + 1) % AC_SCOPE_COUNT;
+				reqSave = true;
+			}
 			break;
 
 		default: // Unknown action
