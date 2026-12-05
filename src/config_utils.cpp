@@ -506,6 +506,7 @@ void ConfigUtils::initUnsetPropertiesWithDefaults(Config& config)
     INIT_UNSET_PROPERTY(config.gamepadOptions, accurateCommandScope, DEFAULT_ACCURATE_COMMAND_SCOPE);
     INIT_UNSET_PROPERTY(config.gamepadOptions, accurateCommandThresholdMs, DEFAULT_ACCURATE_COMMAND_THRESHOLD_MS);
     INIT_UNSET_PROPERTY(config.gamepadOptions, accurateCommandHoldFrames, DEFAULT_ACCURATE_COMMAND_HOLD_FRAMES);
+    INIT_UNSET_PROPERTY(config.gamepadOptions, accurateCommandQueue, DEFAULT_ACCURATE_COMMAND_QUEUE);
     INIT_UNSET_PROPERTY(config.gamepadOptions, inputModeB1, DEFAULT_INPUT_MODE_B1);
     INIT_UNSET_PROPERTY(config.gamepadOptions, inputModeB2, DEFAULT_INPUT_MODE_B2);
     INIT_UNSET_PROPERTY(config.gamepadOptions, inputModeB3, DEFAULT_INPUT_MODE_B3);

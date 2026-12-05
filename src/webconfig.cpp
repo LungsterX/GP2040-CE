@@ -860,6 +860,7 @@ std::string setGamepadOptions()
     readDoc(gamepadOptions.accurateCommandScope, doc, "accurateCommandScope");
     readDoc(gamepadOptions.accurateCommandThresholdMs, doc, "accurateCommandThresholdMs");
     readDoc(gamepadOptions.accurateCommandHoldFrames, doc, "accurateCommandHoldFrames");
+    readDoc(gamepadOptions.accurateCommandQueue, doc, "accurateCommandQueue");
     readDoc(gamepadOptions.inputModeB1, doc, "inputModeB1");
     readDoc(gamepadOptions.inputModeB2, doc, "inputModeB2");
     readDoc(gamepadOptions.inputModeB3, doc, "inputModeB3");
@@ -975,6 +976,7 @@ std::string getGamepadOptions()
     writeDoc(doc, "accurateCommandScope", gamepadOptions.accurateCommandScope);
     writeDoc(doc, "accurateCommandThresholdMs", gamepadOptions.accurateCommandThresholdMs);
     writeDoc(doc, "accurateCommandHoldFrames", gamepadOptions.accurateCommandHoldFrames);
+    writeDoc(doc, "accurateCommandQueue", gamepadOptions.accurateCommandQueue ? 1 : 0);
     writeDoc(doc, "inputModeB1", gamepadOptions.inputModeB1);
     writeDoc(doc, "inputModeB2", gamepadOptions.inputModeB2);
     writeDoc(doc, "inputModeB3", gamepadOptions.inputModeB3);

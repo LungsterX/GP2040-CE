@@ -495,6 +495,7 @@ app.get('/api/getGamepadOptions', (req, res) => {
 		accurateCommandScope: 0,
 		accurateCommandThresholdMs: 9,
 		accurateCommandHoldFrames: 1,
+		accurateCommandQueue: 0,
 		inputModeB1: 1,
 		inputModeB2: 0,
 		inputModeB3: 2,

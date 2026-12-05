@@ -100,6 +100,7 @@ message GamepadOptions
     optional uint32 accurateCommandScope = 101;
     optional uint32 accurateCommandThresholdMs = 102;
     optional uint32 accurateCommandHoldFrames = 103;
+    optional bool accurateCommandQueue = 104;
 }
 
 message KeyboardMapping

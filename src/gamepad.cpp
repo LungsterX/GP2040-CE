@@ -328,7 +328,8 @@ void __not_in_flash_func(Gamepad::process)()
 	static AccurateCommand accurateCommand;
 	accurateCommand.apply(state.dpad, state.buttons, options.accurateCommandEnabled,
 	                      options.accurateCommandScope, options.accurateCommandThresholdMs,
-	                      options.accurateCommandHoldFrames, getMicro());
+	                      options.accurateCommandHoldFrames, options.accurateCommandQueue,
+	                      getMicro());
 
 	// since analog modes only care about the dpad mode inputs, set the dpad state to digital only dpad values
 	switch (activeDpadMode)

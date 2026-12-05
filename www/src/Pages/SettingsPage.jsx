@@ -1032,6 +1032,7 @@ const schema = yup.object().shape({
 		.label('X-Input Authentication Type'),
 	debounceDelay: yup.number().required().label('Debounce Delay'),
 	accurateCommandEnabled: yup.number().required().oneOf([0, 1]),
+	accurateCommandQueue: yup.number().required().oneOf([0, 1]),
 	accurateCommandScope: yup.number().required().oneOf([0, 1, 2]),
 	accurateCommandThresholdMs: yup.number().required().integer().min(1).max(16),
 	accurateCommandHoldFrames: yup.number().required().integer().min(1).max(10),
@@ -1112,6 +1113,7 @@ const FormContext = ({ setButtonLabels, setKeyMappings }) => {
 	useEffect(() => {
 		if (!!values.dpadMode) values.dpadMode = parseInt(values.dpadMode);
 		if (values.accurateCommandEnabled !== undefined) values.accurateCommandEnabled = parseInt(values.accurateCommandEnabled);
+		if (values.accurateCommandQueue !== undefined) values.accurateCommandQueue = parseInt(values.accurateCommandQueue);
 		if (values.accurateCommandScope !== undefined) values.accurateCommandScope = parseInt(values.accurateCommandScope);
 		if (values.accurateCommandThresholdMs !== undefined) values.accurateCommandThresholdMs = parseInt(values.accurateCommandThresholdMs);
 		if (values.accurateCommandHoldFrames !== undefined) values.accurateCommandHoldFrames = parseInt(values.accurateCommandHoldFrames);
@@ -3228,6 +3230,20 @@ export default function SettingsPage() {
 																min={1}
 																max={10}
 															/>
+														</Col>
+													</Form.Group>
+													<Form.Group className="row mb-3">
+														<Form.Label>Queue inputs (keep every direction, adds lag)</Form.Label>
+														<Col sm={3}>
+															<Form.Select
+																name="accurateCommandQueue"
+																className="form-select-sm"
+																value={values.accurateCommandQueue}
+																onChange={handleChange}
+															>
+																<option value={0}>Off</option>
+																<option value={1}>On</option>
+															</Form.Select>
 														</Col>
 													</Form.Group>
 													<Form.Group className="row mb-3">
