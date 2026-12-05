@@ -556,6 +556,7 @@ private:
 
 	//Light non button/case lights if they are in RGB mode
 	void UpdateTurboLED();
+	void UpdateAccurateCommandLEDs();
 	void UpdatePlayerLEDs();
 
 	//Legacy setup functions

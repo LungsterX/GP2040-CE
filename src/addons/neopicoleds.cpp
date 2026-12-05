@@ -17,6 +17,7 @@
 #include "helper.h"
 #include "hostlighting.h"
 #include "animation.h"
+#include "accuratecommand.h"
 
 const std::string BUTTON_LABEL_UP = "Up";
 const std::string BUTTON_LABEL_DOWN = "Down";
@@ -380,6 +381,10 @@ void NeoPicoLEDAddon::process()
 	// then a live host frame over the animations
 	HostLighting::getInstance().render(AnimStation, frame, neopico.GetFormat());
 
+	// Drawn last so animations and host lighting cannot hide the indicator
+	if (!(turnOffWhenSuspended && get_usb_suspended()))
+		UpdateAccurateCommandLEDs();
+
 	//Set led values out to the actual leds
 	neopico.SetFrame(frame);
 	neopico.Show();
@@ -432,6 +437,45 @@ void NeoPicoLEDAddon::UpdatePlayerLEDs()
 			}
 		}
     }
+}
+
+///////////////////////////////////
+// Accurate Command indicator:
+// LT light = on (blue) / off (red)
+// RT light = directions (blue), buttons (red), both (purple)
+///////////////////////////////////
+
+void NeoPicoLEDAddon::UpdateAccurateCommandLEDs()
+{
+	const GamepadOptions& options = Storage::getInstance().getGamepadOptions();
+	const Gamepad * gamepad = Storage::getInstance().GetGamepad();
+
+	// Fixed brightness so it stays visible whatever the lighting theme is
+	constexpr float level = 0.4f;
+	const RGB blue(0, 0, 255), red(255, 0, 0), purple(160, 0, 255);
+
+	const RGB enabledColor = options.accurateCommandEnabled ? blue : red;
+	RGB scopeColor = blue;
+	if (options.accurateCommandScope % AC_SCOPE_COUNT == AC_SCOPE_BUTTONS)
+		scopeColor = red;
+	else if (options.accurateCommandScope % AC_SCOPE_COUNT == AC_SCOPE_BOTH)
+		scopeColor = purple;
+
+	for (const Light& light : RGBLights.AllLights)
+	{
+		if (light.InputSource != LightInputSource::LightInputSource_GPIO || light.InputKey < 0 || !isValidPin(light.InputIndex))
+			continue;
+
+		// Follow the current pin mapping to find the LT (L2) and RT (R2) lights
+		const bool isLT = (gamepad->mapButtonL2->pinMask >> light.InputIndex) & 1;
+		const bool isRT = (gamepad->mapButtonR2->pinMask >> light.InputIndex) & 1;
+		if (!isLT && !isRT)
+			continue;
+
+		const uint32_t value = (isLT ? enabledColor : scopeColor).value(neopico.GetFormat(), level);
+		for (int index = light.FirstLedIndex; index < light.FirstLedIndex + light.LedsPerLight && index < FRAME_MAX; ++index)
+			frame[index] = value;
+	}
 }
 
 ///////////////////////////////////
