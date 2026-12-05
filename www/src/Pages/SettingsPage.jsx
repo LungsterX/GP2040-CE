@@ -1111,10 +1111,10 @@ const FormContext = ({ setButtonLabels, setKeyMappings }) => {
 
 	useEffect(() => {
 		if (!!values.dpadMode) values.dpadMode = parseInt(values.dpadMode);
-		values.accurateCommandEnabled = parseInt(values.accurateCommandEnabled);
-		values.accurateCommandScope = parseInt(values.accurateCommandScope);
-		values.accurateCommandThresholdMs = parseInt(values.accurateCommandThresholdMs);
-		values.accurateCommandHoldFrames = parseInt(values.accurateCommandHoldFrames);
+		if (values.accurateCommandEnabled !== undefined) values.accurateCommandEnabled = parseInt(values.accurateCommandEnabled);
+		if (values.accurateCommandScope !== undefined) values.accurateCommandScope = parseInt(values.accurateCommandScope);
+		if (values.accurateCommandThresholdMs !== undefined) values.accurateCommandThresholdMs = parseInt(values.accurateCommandThresholdMs);
+		if (values.accurateCommandHoldFrames !== undefined) values.accurateCommandHoldFrames = parseInt(values.accurateCommandHoldFrames);
 		if (!!values.inputMode) values.inputMode = parseInt(values.inputMode);
 		if (!!values.socdMode) values.socdMode = parseInt(values.socdMode);
 		if (values.advancedSOCDEnabled !== undefined)
