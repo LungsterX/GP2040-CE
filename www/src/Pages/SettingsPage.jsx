@@ -3174,7 +3174,10 @@ export default function SettingsPage() {
 														</Col>
 													</Form.Group>
 													<Form.Group className="row mb-3">
-														<Form.Label>Accurate Command</Form.Label>
+														<Form.Label>
+															Accurate Command{' '}
+															<span className="text-danger fw-bold">(NOT TOURNAMENT LEGAL)</span>
+														</Form.Label>
 														<Col sm={3}>
 															<Form.Select
 																name="accurateCommandEnabled"
