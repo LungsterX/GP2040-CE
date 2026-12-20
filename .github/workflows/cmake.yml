@@ -129,6 +129,8 @@ jobs:
     # You can convert this to a matrix build if you need cross-platform coverage.
     # See: https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/managing-complex-workflows#using-a-build-matrix
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     strategy:
       matrix:
         GP2040_BOARDCONFIG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON(needs.build-config-list.outputs.matrix) }}
@@ -196,3 +198,16 @@ jobs:
           name: elf
           path: ${{github.workspace}}/build/GP2040-CE_*_${{ matrix.GP2040_BOARDCONFIG }}.elf
           if-no-files-found: error
+
+      # Manual run for ONE board: also publish the .uf2 as a GitHub release so it can be downloaded
+      # without opening the Actions page.
+      - name: Publish release
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ matrix.GP2040_BOARDCONFIG }}-${{ github.run_number }}"
+          gh release create "$TAG" ${{github.workspace}}/build/GP2040-CE_*_${{ matrix.GP2040_BOARDCONFIG }}.uf2 \
+            --target "${{ github.sha }}" \
+            --title "${{ matrix.GP2040_BOARDCONFIG }} (${{ github.ref_name }}, build ${{ github.run_number }})" \
+            --notes "Built from branch ${{ github.ref_name }} at ${{ github.sha }}. Accurate Command is marked NOT TOURNAMENT LEGAL on the settings page. To flash: hold BOOTSEL while plugging the board in, then copy the .uf2 onto the drive that appears."
